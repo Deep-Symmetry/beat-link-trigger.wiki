@@ -1,4 +1,6 @@
-I use this expression to sync lighting and video effects to the beat of the music.  This particular example is used for Chamsys MagicQ and triggers some automation macros which map to "PB tap to time" for specific playbacks. "localhost" designates the hostname of the current machine (Beat Link Trigger and MagicQ are running on the same machine in this case).  You also need to ensure that OSC mode is set to either "Rx" or "Tx and Rx" and the OSC rx port matches the one listed (ie, 8000).  Note, for some reason, MagicQ doesn't reuse OSC messages for multiple commands, hence why I'm sending multiple messages.
+I use this expression to sync lighting and video effects to the beat of the music.  This particular example is used for Chamsys MagicQ and triggers some automation macros which map to "PB tap to time" for specific playbacks.  The Resolume example is listed at the bottom as well.
+
+"localhost" designates the hostname of the current machine (Beat Link Trigger and MagicQ are running on the same machine in this case).  In the MagicQ Setup page, under the Network tab, you will need to ensure that OSC mode is set to either "Rx" or "Tx and Rx" and the OSC rx port matches the one listed (ie, 8000).  Note, for some reason, MagicQ doesn't reuse OSC messages for multiple commands, hence why I'm sending multiple messages.
 
 Setup Expression:
 
