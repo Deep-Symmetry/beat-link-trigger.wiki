@@ -21,8 +21,13 @@ Shutdown Expression:
 
      (osc/osc-close (:chamtap @locals))
 
-Here's the Beat Expression used for Resolume 6 (in a separate trigger, where you'd replace :chamtap with :restap, as well as the hostname/ip and/or port number):
+Here's the Beat Expression used for Resolume 5 (in a separate trigger, where you'd replace :chamtap with :restap, as well as the hostname/ip and/or port number):
 
     (when trigger-active?
        (osc/osc-send (:restap @locals) "/playbackcontroller/tap" 1.)
      )
+
+Here's for Resolume 6:
+    (when trigger-active?
+      (osc/osc-send (:restap @locals) "/composition/tempocontroller/tempotap" 1.)
+    )
