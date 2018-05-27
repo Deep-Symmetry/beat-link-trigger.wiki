@@ -28,6 +28,7 @@ Here's the Beat Expression used for Resolume 5 (in a separate trigger, where you
      )
 
 Here's for Resolume 6:
-`    (when trigger-active?`
-      `(osc/osc-send (:restap @locals) "/composition/tempocontroller/tempotap" 1.)`
-    `)`
+
+    (when trigger-active?
+      (osc/osc-send (:restap @locals) "/composition/tempocontroller/tempotap" 1.)
+    )
