@@ -1,0 +1,22 @@
+https://github.com/drummerclint[@drummerClint] asked me (https://github.com/brunchboy[@brunchboy]) for the code that would allow him to tell one player to start playing when another started, as an experiment. This seemed like it would be a useful example of how to figure something like that out, so I wrote it up here rather than just responding.
+
+I knew that the method he would need to call exists in the `VirtualCdj` class, and suggested he start with the Beat Link http://deepsymmetry.org/beatlink/apidocs/[API docs]. Specifically, the method is http://deepsymmetry.org/beatlink/apidocs/org/deepsymmetry/beatlink/VirtualCdj.html#sendFaderStartCommand-java.util.Set-java.util.Set-[`sendFaderStartCommand`].
+
+Writing code in Beat Link Trigger uses https://clojure.org[Clojure], so to call a Java method you need to look at https://clojure.org/reference/java_interop[Java Interop]. That can get pretty deep for a method with complex arguments like this one, so I suggested he take a look at how I had called it in Beat Link Trigger, in the https://github.com/brunchboy/beat-link-trigger/blob/master/src/beat_link_trigger/track_loader.clj[track loader window]. Searching for the `sendFaderStartCommand` method in that file reveals https://github.com/brunchboy/beat-link-trigger/blob/master/src/beat_link_trigger/track_loader.clj#L1191-L1198[where I used it].
+
+There is still some pretty hairy Java Interop code involved there, so I am glad I decided to write this up rather than Force Clint to figure it out himself. The biggest annoyance is that we need to create sets of Java `Integer` objects, and the native Clojure representation for numbers uses `Long` objects, so we need to cast them. Also, the track loader namespace makes the `VirtualCdj` singleton instance conveniently available in Clojure as `virtual-cdj`, but the `expressions` namespace where your code runs does not (at least, not yet), so you need to explicitly reference it using a longer expression.
+
+What that all boils down to is that, if you want to start Player 3 playing in your Trigger code, you would write something like this:
+
+```clojure
+(let [virtual-cdj (org.deepsymmetry.beatlink.VirtualCdj/getInstance)]
+  (.sendFaderStartCommand virtual-cdj #{(int 3)} #{}))
+```
+
+The first line lets us refer to the `VirtualCdj` singleton instance as `virtual-cdj` in the body of the `let`, just for readability (this would be more useful if we were calling multiple methods, but it still helps keep our lines reasonably short). The second line tells the `VirtualCdj` to send a fader start command, with a `deviceNumbersTostart` set containing the `Integer` 3, and an empty `deviceNumbersToStop` set.
+
+If you set that up as the Activation Expression for an enabled trigger configured to watch Player 2, then whenever Player 2 starts playing, Player 3 will as well.
+
+You can tweak this by adding multiple players in the start set--for example to start all four players it would look like `#{(int 1) (int 2) (int 3) (int 4)}`, or you can stop players by putting integers in the second set which is empty in the example above.
+
+I hope this example is useful both as a concrete demonstration of how to use Fader Start from your expressions, and of how to explore the API documentation and BLT source code to figure out your own things to try.
