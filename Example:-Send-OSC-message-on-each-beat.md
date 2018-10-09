@@ -6,31 +6,37 @@ I use this expression to sync lighting and video effects to the beat of the musi
 
 Setup Expression:
 
-     (swap! locals assoc :chamtap (osc/osc-client "localhost" 8000))
-
+```clojure
+(swap! locals assoc :chamtap (osc/osc-client "localhost" 8000))
+```
 
 Beat Expression:
 
-    (when trigger-active?
-       (osc/osc-send (:chamtap @locals) "/tap1")
-       (osc/osc-send (:chamtap @locals) "/tap2")
-       (osc/osc-send (:chamtap @locals) "/tap3")
-       (osc/osc-send (:chamtap @locals) "/tap4")
-       (osc/osc-send (:chamtap @locals) "/tap5")
-     )
+```clojure
+(when trigger-active?
+  (osc/osc-send (:chamtap @locals) "/tap1")
+  (osc/osc-send (:chamtap @locals) "/tap2")
+  (osc/osc-send (:chamtap @locals) "/tap3")
+  (osc/osc-send (:chamtap @locals) "/tap4")
+  (osc/osc-send (:chamtap @locals) "/tap5"))
+```
  
 Shutdown Expression:
 
-     (osc/osc-close (:chamtap @locals))
+```clojure
+(osc/osc-close (:chamtap @locals))
+```
 
-Here's the Beat Expression used for Resolume 5 (in a separate trigger, where you'd replace :chamtap with :restap, as well as the hostname/ip and/or port number):
+Here's the Beat Expression used for Resolume 5 (in a separate trigger, where you'd replace `:chamtap` with `:restap`, as well as the hostname/ip and/or port number):
 
-    (when trigger-active?
-       (osc/osc-send (:restap @locals) "/playbackcontroller/tap" 1.)
-     )
+```clojure
+(when trigger-active?
+  (osc/osc-send (:restap @locals) "/playbackcontroller/tap" 1.0))
+```
 
 Here's for Resolume 6:
 
-    (when trigger-active?
-      (osc/osc-send (:restap @locals) "/composition/tempocontroller/tempotap" 1.)
-    )
+```clojure
+(when trigger-active?
+  (osc/osc-send (:restap @locals) "/composition/tempocontroller/tempotap" 1.0))
+```
