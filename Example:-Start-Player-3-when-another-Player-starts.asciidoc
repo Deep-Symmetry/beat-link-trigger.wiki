@@ -40,6 +40,27 @@ If you are actually building an integration where it makes sense to start and st
 
 The `&` notation at the start of the argument list tells Clojure our function takes any number of arguments, and they will be all grouped into `numbers` as a vector. As in the simpler example above, we start by getting access to the Virtual CDJ singleton instance as `virtual-cdj`. We then pick out only the positive integer arguments, turn them into Java `Integer` objects, and group them into a `Set` object named `to-start`. We do a similar thing with all the negative integer arguments, but we make them positive before grouping them into the `Set` named `to-stop`. Finally, we use those sets to call the `sendFaderStartCommand` method.
 
-This function is only slightly longer than the first example, but is _much_ more convenient to use from your expressions. With it installed, if you want to start Player 1, you can just say  `(start-players 1)`. If you want to start all four players, it’s just `(start-players 1 2 3 4)`. If you want to start Player 1 and stop Player 2, that is `(start-player 1 -2)`. Concise and easy. And any arguments that are not valid player numbers are simply ignored.
+This function is only slightly longer than the first example, but is _much_ more convenient to use from your expressions. With it installed, if you want to start Player 1, you can just say:
+
+[source,clojure]
+----
+(start-players 1)
+----
+
+If you want to start all four players, it’s just:
+
+[source,clojure]
+----
+(start-players 1 2 3 4)
+----
+
+If you want to start Player 1 and stop Player 2, that is:
+
+[source,clojure]
+----
+(start-players 1 -2)
+----
+
+Concise and easy… and any arguments that are not valid player numbers are simply ignored.
 
 I hope this example is useful both as a concrete demonstration of how to use Fader Start from your expressions, and of how to explore the API documentation and BLT source code to figure out your own things to try.
