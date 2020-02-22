@@ -18,7 +18,7 @@ If your computer has only one network adapter, then it is best not to attempt In
 
 The next major thing that needs to be correct for the players and Beat Link Trigger to be able to talk to each other is for them to have a shared understanding of what network they are on, and IP addresses and net masks that are mutually compatible.
 
-### Self-Assigned Addresses (APIPA)
+### Self-Assigned Addresses (APIPA, auto-IP)
 
 In the simplest case, where there is no DHCP server on that network, the players will self-assign a [Link-Local Address](https://en.wikipedia.org/wiki/Link-local_address) (further details in [RFC-3927](https://tools.ietf.org/html/rfc3927)). This is an address of the form 169.254._x_._y_., and if you have left the network adapter settings at their default DHCP mode in macOS or Windows (or probably Linux), it will self-assign a compatible address in the same range. Windows calls this [APIPA](https://en.wikipedia.org/wiki/Link-local_address#IPv4). You can verify this by looking at the list of networks that Beat Link Trigger displays when it is reporting it can’t find DJ Link devices. If the network adapter is not using an address that is in this range, then you’ll need to fix its configuration.
 
