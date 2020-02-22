@@ -1,0 +1,1 @@
+![Deep Symmetry](https://raw.githubusercontent.com/Deep-Symmetry/beat-link-trigger/master/doc/modules/ROOT/assets/images/DS-logo-bw-200-padded-left.png)
