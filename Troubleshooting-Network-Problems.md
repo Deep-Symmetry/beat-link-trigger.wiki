@@ -48,7 +48,7 @@ Because of fundamental limitations in the design of the DJ Link protocol, only o
 
 ## Other Port Conflicts
 
-If you are running any software that happens to randomly use the same ports as the DJ Link protocol (one culprit in Windows turns out to be the [AnyDesk remote desktop software](https://anydesk.com) this will also prevent Beat Link Trigger (or rekordbox) from starting up properly. You will want to look for conflicts on ports 50000, 50001, and 50002 (and remember you need to check the UDP protocol, not just TCP).
+If you are running any software that happens to randomly use the same ports as the DJ Link protocol (one culprit in Windows turns out to be the [AnyDesk remote desktop software](https://anydesk.com)) this will also prevent Beat Link Trigger (or rekordbox) from starting up properly. You will want to look for conflicts on ports 50000, 50001, and 50002 (and remember you need to check the UDP protocol, not just TCP).
 
 * On macOS and Linux you can use, for example, `lsof -i :50000` to see the process using port 50000. (You may need to install `lsof` using your preferred package manager on Linux, it is preinstalled on macOS. Other Linux alternatives are described [here](https://www.cyberciti.biz/faq/what-process-has-open-linux-port/).)
 * On Windows you can use the Resource Monitor GUI: Start menu → All Programs → Accessories → System Tools → Resource Monitor (or run `resmon.exe`). Remember to look for both UDP and TCP listeners and connections.
