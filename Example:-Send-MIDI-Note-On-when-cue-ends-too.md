@@ -6,7 +6,8 @@ As soon as you pick `Custom` for the message, BLT will open an expression editor
 
 ```clojure
 (when midi-output
-  (midi/midi-note-on midi-output started-on-beat-note 127 (dec started-on-beat-channel)))
+  (midi/midi-note-on midi-output started-on-beat-note 127
+                     (dec started-on-beat-channel)))
 ```
 
 That is basically the same as the second example described in the [Activation Expression section](https://blt-guide.deepsymmetry.org/beat-link-trigger/expressions#activation-expression) of the User Guide, except modified to work with the values that are available to Cue expressions.
