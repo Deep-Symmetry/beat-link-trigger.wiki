@@ -65,12 +65,12 @@ rconfig.txt
 **If you've made changes, go ahead and hit Save from the Action menu to save your file.**
 
 network.txt
-* `use_dhcp=0` Change `0` to a `1` if you want to use DHCP.  If a server is not found, it'll default to a 2.19.x.x address.  If you plan on using DHCP, add a `#` to the beginning of the ip and netmask lines below.
+* `use_dhcp=0` Change `0` to a `1` if you want to use DHCP server.  If a server is not found, it'll default to a 169.254.x.x address.
 * `ip_address=192.168.1.238` Change the dhcp value from `1` to a `0` above and enter an IP and netmask. Don't forget to uncomment these three lines.
 * `net_mask=255.255.255.0` Your subnet mask.
 * `hostname=allwinner_34020E` This is the hostname of your opi.  Uncomment and give it a name (with no spaces).  You'll need this later on, along with the ip address when setting up the triggers in BLT.
 
-**If you've made changes, go ahead and hit Save from the Action menu to save your file.**
+**If you've made changes, go ahead and hit Save from the Action menu to save your settings.**
 
 ltc.txt
 * `#source=ltc` Selects the source for timecode generation.  Options are: `ltc`, `midi`, `artnet`, `tcnet`, `internal`, `rtp-midi`, and `systime`.  If you're using BLT to drive this ship, replace `ltc` with `internal`.  (Don't forget to uncomment!)
@@ -85,6 +85,6 @@ ltc.txt
 * `#osc_enable=0` Uncomment and change the `0` to a `1` to enable the osc server.  You're gonna need this.
 * `#osc_port=8000` If you're fine with port sending out of BLT on port 8000, you can leave this as is.
 
-**Once again, if you've made changes, go ahead and hit Save from the Action menu to save your file.**
+**Once again, if you've made changes, go ahead and hit Save from the Action menu to save your settings.**
 
-## Congrats!  Your opi timecode generator is ready to go and send all the timecode to all the places on behalf of BLT!  Now you can load in your timecode show file or individual triggers in BLT and you'll be all set!  Details for this are in the: [BLT User Guide](https://blt-guide.deepsymmetry.org/beat-link-trigger/integration_smpte#smpte-orange-pi).  I'll add them here at some point as well.  Also, I'll be creating a video to demonstrate the system in operation.
+## Congrats!  Your opi timecode generator is ready to go and send all the timecode to all the places on behalf of BLT!  Now you can load in your timecode show file or individual triggers in BLT and you'll be all set!  Details for this are in the: [BLT User Guide](https://blt-guide.deepsymmetry.org/beat-link-trigger/integration_smpte#smpte-orange-pi).  I'll add them here at some point as well.  Also, I'll be creating a video to demonstrate the system in operation.  If you find either of these projects helpful to you, please consider donating to these talented developers on their respective pages.  
