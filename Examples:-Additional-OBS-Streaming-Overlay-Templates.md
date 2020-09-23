@@ -1,0 +1,3 @@
+The built-in template demonstrates how to use all the features offered by the [overlay server](https://blt-guide.deepsymmetry.org/beat-link-trigger/obsoverlay), but sometimes you want something simpler. [@supersport05](https://github.com/supersport05) wanted to just show the title, artist, and artwork for the master player, and we ended up with a [much simpler template](https://gist.github.com/brunchboy/223f99e39d832e0ca94c09eab3b04134) which provides that for him.
+
+If you come up with your own template, whether it’s simpler or more elaborate, or simply styled in an interesting way, please share it here!
