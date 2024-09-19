@@ -2,7 +2,7 @@ https://github.com/drummerclint[@drummerClint] asked me (https://github.com/brun
 
 == Basic Approach
 
-I knew that the method he would need to call exists in the `VirtualCdj` class, and suggested he start with the Beat Link http://deepsymmetry.org/beatlink/apidocs/[API docs]. Specifically, the method is http://deepsymmetry.org/beatlink/apidocs/org/deepsymmetry/beatlink/VirtualCdj.html#sendFaderStartCommand-java.util.Set-java.util.Set-[`sendFaderStartCommand`].
+I knew that the method he would need to call exists in the `VirtualCdj` class, and suggested he start with the Beat Link http://deepsymmetry.org/beatlink/apidocs/[API docs]. Specifically, the method is https://deepsymmetry.org/beatlink/apidocs/org/deepsymmetry/beatlink/VirtualCdj.html#sendFaderStartCommand(java.util.Set,java.util.Set)[`sendFaderStartCommand`].
 
 Writing code in Beat Link Trigger uses https://clojure.org[Clojure], so to call a Java method you need to look at https://clojure.org/reference/java_interop[Java Interop]. That can get pretty deep for a method with complex arguments like this one, so I suggested he take a look at how I had called it in Beat Link Trigger, in the https://github.com/brunchboy/beat-link-trigger/blob/master/src/beat_link_trigger/track_loader.clj[track loader window]. Searching for the `sendFaderStartCommand` method in that file reveals https://github.com/brunchboy/beat-link-trigger/blob/master/src/beat_link_trigger/track_loader.clj#L1191-L1198[where I used it].
 
